@@ -134,6 +134,37 @@ build_busybox() {
 	banner "rootfs"
 	run "$OBJ/build-rootfs.log" make -C "$BUSYBOX_BUILD" ARCH=arm \
 		CROSS_COMPILE="$BUSYBOX_CROSS" CONFIG_PREFIX="$ROOTFS" install
+
+	mkdir -p "$ROOTFS/dev" "$ROOTFS/proc" "$ROOTFS/sys" "$ROOTFS/tmp" "$ROOTFS/root" "$ROOTFS/etc/init.d"
+	cat > "$ROOTFS/etc/inittab" <<'EOF'
+::sysinit:/etc/init.d/rcS
+::askfirst:/bin/sh
+::ctrlaltdel:/sbin/reboot
+EOF
+	cat > "$ROOTFS/etc/passwd" <<'EOF'
+root::0:0:root:/root:/bin/sh
+EOF
+	cat > "$ROOTFS/etc/group" <<'EOF'
+root:x:0:
+EOF
+	cat > "$ROOTFS/etc/profile" <<'EOF'
+export HOME=/root
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PS1='\h:\w \$ '
+EOF
+	cat > "$ROOTFS/etc/init.d/rcS" <<'EOF'
+#!/bin/sh
+mount -t proc none /proc
+mount -t sysfs none /sys
+mount -t tmpfs none /tmp
+hostname jujubepi-nano
+export HOME=/root
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PS1='\h:\w \$ '
+cd /root
+exec /bin/sh
+EOF
+	chmod +x "$ROOTFS/etc/init.d/rcS"
 }
 
 pack_image() {
