@@ -25,9 +25,9 @@ UBOOT_BUILD="$OBJ/uboot"
 BUSYBOX_BUILD="$OBJ/busybox"
 ROOTFS="$BIN/rootfs"
 
-TOOLCHAIN=/opt/toolchain/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin
-CROSS=arm-none-linux-gnueabihf-
-BUSYBOX_CROSS=arm-linux-gnueabihf-
+TOOLCHAIN=/usr/bin
+CROSS=arm-linux-gnueabi-
+BUSYBOX_CROSS=arm-linux-gnueabi-
 
 DEFCONFIG=jujubepi_nano_defconfig
 UBOOT_DEFCONFIG=jujubepi_nano_defconfig
