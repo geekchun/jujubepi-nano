@@ -49,14 +49,8 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone --recursive git@github.com:geekchun/jujubepi-nano.git
-cd jujubepi-nano
-```
-
-`linux/` 与 `u-boot/` 是子模块，必须带 `--recursive`。已克隆但没拉子模块时补一条：
-
-```bash
-git submodule update --init --recursive
+git clone --depth 1 --shallow-submodules --recursive \
+  https://github.com/geekchun/jujubepi-nano.git
 ```
 
 ### 2. 安装依赖
@@ -75,6 +69,7 @@ sudo apt install -y gcc-arm-linux-gnueabi build-essential bison flex bc \
 ### 3. 编译
 
 ```bash
+cd jujubepi-nano
 ./build.sh
 ```
 

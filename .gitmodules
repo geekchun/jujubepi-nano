@@ -1,6 +1,8 @@
 [submodule "linux"]
 	path = linux
-	url = git@github.com:geekchun/linux.git
+	url = ../linux.git
+	branch = jujubepi-nano-v6.18
 [submodule "u-boot"]
 	path = u-boot
-	url = git@github.com:geekchun/u-boot.git
+	url = ../u-boot.git
+	branch = jujubepi-nano-v2026.01
