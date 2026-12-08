@@ -63,7 +63,7 @@ sudo apt install -y gcc-arm-linux-gnueabi build-essential bison flex bc \
   libssl-dev libelf-dev libncurses-dev \
   kmod cpio rsync python3 python3-dev \
   git wget curl xz-utils zip unzip file \
-  mtd-utils
+  mtd-utils swig
 ```
 
 ### 3. 编译

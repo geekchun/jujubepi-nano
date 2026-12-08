@@ -200,3 +200,5 @@ case "$MODE" in
 		;;
 	*)       die "未知模式: $MODE（可用 all uboot kernel busybox image clean [all]）" ;;
 esac
+
+printf '\033[32m===编译用时 %ds===\033[0m\n' "$SECONDS"
